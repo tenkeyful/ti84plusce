@@ -58,7 +58,7 @@ Text(46,108,"Degree"
 This is valid TI-BASIC notation.
 
 ### Identation
-It is optional in TI-BASIC and does not affect program structure or execution. However, **always write code without indentation**. Every line must start at the first column, with no leading spaces or tabs. Use TI-BASIC commands such as If, Then, and End to define code blocks, not whitespace. Recommend writing in SourceCoder 3, because it automatically adds indentation on your end for readability and removes it on export.
+It is optional in TI-BASIC and does not affect program structure or execution. However, **always write code without indentation**. Every line must start at the first column, with no leading spaces or tabs. Use TI-BASIC commands such as `If`, `Then`, and `End` to define code blocks, not whitespace. I recommend writing in SourceCoder 3, because it automatically adds indentation on your end for readability and removes it on export.
 
 ### Comments?
 ```basic
