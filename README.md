@@ -23,5 +23,288 @@ In high school, I lost the calculator I had been using since junior high. Instea
 | 1 | [GAUSSELM](https://raw.githubusercontent.com/tenkeyful/ti84plusce/main/pgrm/GAUSSIANELIMINATION.8xp) | ![](/demo/GAUSSELM.png) | **INPUT**: $`\begin{bmatrix}1 & 1 & 1 \\ 2 & 1 & 0 \\ 1 & 0 & -1\end{bmatrix}`$ <br> **OUTPUT**: (look at image) <br> Input augmented matrix as [A] in 2nd + x<sup>-1</sup> . Built-in `ref(` doesn't preserve the first row, so I wrote this program. |
 
 ---
-> [!NOTE]
-> Write a basic rundown of TI-Basic.
+TI-BASIC is a bizarre language to say the least.
+
+### Assignment works backwards and uses an arrow
+Read as evaluate the expression on the left and store its result in the variable on the right. For example:
+```basic
+dim([A])→L₁
+L₁(1)→R
+L₁(2)→C
+```
+
+This obtains the dimensions of matrix `[A]`, stores them in list `L₁`, and then extracts the row and column counts.
+
+### Commands are tokens (predefined code)
+```basic
+Disp
+Input
+For(
+getKey
+rowSwap(
+```
+
+In ordinary text-based source files, such as `.py` or `.cpp`, commands and instructions are stored as **readable text characters**. This allows their contents to be viewed and edited directly using general-purpose text editors such as Notepad or VS Code.
+
+However, `.8xp` files store TI-BASIC commands and symbols using **predefined codes**, called tokens. These tokens must be decoded into their corresponding readable commands and symbols before the program can be properly inspected or edited. This requires software that understands `.8xp`, such as [TI Connect CE](https://education.ti.com/en/products/computer-software/ti-connect-ce-sw) or [SourceCoder 3](https://www.cemetech.net/sc/).
+
+### Closing parentheses can be omitted
+```basic
+Circle(0,0,1
+Input "X1=",X
+Text(46,108,"Degree"
+```
+
+This is valid TI-BASIC notation.
+
+### Identation
+It is optional and does NOT determine program structure or code blocks.
+
+### Comments?
+```basic
+"Calculate the area of a circle"
+Input "RADIUS: ",R
+Disp π*R^2
+```
+
+TI-BASIC does NOT support conventional comments that are ignored during program execution, such as Python's `#` or C++'s `//`. Quoted string on a separate line can serve as a workaround, but it is evaluated during execution and stored in `Ans`. What a stupid ass language...
+
+### Numeric variables (27)
+Hotkey: <kbd>alpha</kbd> + key
+```text
+A, ..., Z, θ
+```
+
+For example:
+```basic
+0→A
+3.14→B
+A+B→C
+```
+
+> [!TIP]
+>  The meaning of each variable must be inferred from its usage.
+> For complicated programs, maintain a small variable dictionary while reading.
+
+### Lists (6)
+Hotkey: <kbd>2nd</kbd> + <kbd>stat</kbd>
+```text
+L₁, L₂, L₃, L₄, L₅, L₆
+```
+
+A list can be initialized using braces:
+```basic
+{1,2,3,4}→L₁
+```
+
+Access an element using parentheses:
+```basic
+L₁(1)→A
+```
+> [!IMPORTANT]
+> List indexing starts at 1, not 0.
+
+
+### Matrices (10)
+Hotkey: <kbd>2nd</kbd> + <kbd>x<sup>-1</sup></kbd>
+```text
+[A], ..., [J]
+```
+
+For example:
+```basic
+"Copies matrix [A] into [B]"
+[A]→[B]
+```
+
+```basic
+"row 2, column 3"
+[B](2,3)
+```
+
+### Strings (10)
+Hotkey: <kbd>var</kbd> + <kbd>7</kbd>
+```text
+Str1, ..., Str9, Str0
+```
+
+For example:
+```basic
+"HELLO"→Str0
+"WORLD"→Str1
+Str0+" "+Str1→Str2
+```
+The `+` operator concatenates strings.
+
+### Special variables
+```basic
+Xmin, Xmax
+Ymin, Ymax
+Y₁, Y₂, Y₃
+Ans
+```
+```basic
+-1.5→Xmin
+1.5→Xmax
+-1.5→Ymin
+1.5→Ymax
+```
+```basic
+StoreGDB 1
+RecallGDB 1
+```
+
+Modifying these variables can change calculator behavior outside the currently running program.
+
+### If
+
+There are two common forms.
+
+- Single-command conditional: executes only when the condition is true
+```basic
+If A<7:A+1→A
+```
+
+- Multi-command conditional:
+```basic
+If A<7
+Then
+    A+1→A
+    Disp A
+End
+```
+```basic
+If A=0
+Then
+    Disp "ZERO"
+Else
+    Disp "NONZERO"
+End
+```
+
+### For
+```basic
+For(I,1,10)
+    Disp I
+End
+```
+```basic
+For(I,10,1,-1)
+    Disp I
+End
+```
+
+### While
+```basic
+While A<10
+    A+1→A
+End
+```
+
+### Repeat
+```basic
+Repeat A=10
+    A+1→A
+End
+```
+
+| Loop | Condition checked | Behavior |
+| --- | --- | --- |
+| `For` | Through loop progression | Iterate over a range |
+| `While` | Before the body | Run while true |
+| `Repeat` | After the body | Run until true |
+
+### Labels and Goto
+Similar to C++'s label and goto statements.
+
+```basic
+Lbl A
+ClrHome
+Input "ENTER POSITIVE N: ",N
+
+If N>0
+Goto B
+
+Disp "INVALID INPUT"
+Goto A
+
+Lbl B
+Disp "VALID INPUT"
+Disp N
+```
+
+### Menu
+```basic
+Menu("DISTANCEMIDPOINT",
+     "2D GEOMETRY",A1,
+     "3D GEOMETRY",A2,
+     "EXIT",A3
+)
+```
+
+Each selection transfers execution to its corresponding label:
+```basic
+Lbl A1
+...
+Stop
+
+Lbl A2
+...
+Stop
+```
+
+### Stop and Pause
+- `Stop` terminates the running program.
+- `Pause` suspends execution until the user resumes it.
+- `ClrHome` clears the home screen.
+- `ClrDraw` clears the graph's drawing layer.
+
+### Input
+```basic
+Input "X1=",X
+Input "Y1=",Y
+```
+```basic
+Input "POLYNOMIAL:",Str0
+```
+
+### Display
+```basic
+Disp "RESULT:"
+Disp A
+```
+
+### Positioned output
+```basic
+Output(1,1,"RESULT:")
+Output(2,1,A)
+```
+
+Writes to a specific row and column on the home screen. The homescreen character grid has 10 rows and 26 columns.
+
+### Graph screen text
+
+```basic
+Text(46,108,"Hi")
+```
+
+This is different from `Output`. `Text` positions text using pixel coordinates on the graph screen (Hotkey: <kbd>y=</kbd>).
+
+### Keyboard polling
+`getKey` reads the most recently pressed key and returns its numeric key code. If no key has been pressed, it returns zero. It is frequently used inside loops:
+```basic
+Repeat K=45
+    getKey→K
+End
+```
+
+This repeatedly checks the keyboard until the key <kbd>clear</kbd> is detected.
+
+### TI-BASIC math library
+- <kbd>math</kbd>
+- <kbd>math</kbd> + <kbd>▶</kbd>
+- <kbd>2nd</kbd> + <kbd>x<sup>-1</sup></kbd> + <kbd>▶</kbd>
+- <kbd>2nd</kbd> + <kbd>stat</kbd> + <kbd>▶</kbd>
+
+---
+
