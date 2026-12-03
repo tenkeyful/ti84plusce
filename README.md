@@ -58,7 +58,7 @@ Text(46,108,"Degree"
 This is valid TI-BASIC notation.
 
 ### Identation
-It is optional and does NOT determine program structure or code blocks.
+It is optional in TI-BASIC and does not affect program structure or execution. However, **always write code without indentation**. Every line must start at the first column, with no leading spaces or tabs. Use TI-BASIC commands such as If, Then, and End to define code blocks, not whitespace. Recommend writing in SourceCoder 3, because it automatically adds indentation on your end for readability and removes it on export.
 
 ### Comments?
 ```basic
@@ -67,7 +67,7 @@ Input "RADIUS: ",R
 Disp π*R^2
 ```
 
-TI-BASIC does NOT support conventional comments that are ignored during program execution, such as Python's `#` or C++'s `//`. Quoted string on a separate line can serve as a workaround, but it is evaluated during execution and stored in `Ans`. What a stupid ass language...
+TI-BASIC does NOT support conventional comments that are ignored during program execution, such as Python's `#` or C++'s `//`. Quoted string on a separate line can serve as a workaround, but it is evaluated during execution and stored in `Ans`. What a stupid ass language... fuck this shit
 
 ### Numeric variables (27)
 Hotkey: <kbd>alpha</kbd> + key
@@ -317,7 +317,9 @@ Syntax:
 - Many commands and symbols are special calculator tokens, not ordinary ASCII text.
 - Do not replace calculator-specific characters with visually similar ASCII alternatives.
 - Use the exact symbols expected by the calculator.
-- Must use
+- Never indent program lines. Every line must start at the first column (no leading spaces or tabs).
+- Output all TI-BASIC code flush-left, regardless of If, Then, For, While, or other block nesting.
+- Do not use whitespace for visual indentation. Block structure is determined exclusively by TI-BASIC commands.
 - No `:` at the start of every line, ever.
 
 Variable:
