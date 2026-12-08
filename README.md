@@ -26,7 +26,7 @@ In high school, I lost the calculator I had been using since junior high. Instea
 TI-BASIC is a bizarre language to say the least. No indentation, no comment, must use special ASCII symbols, this language isn't fun to code in. I'll let AI handle the syntax of this wretched language.
 
 ```text
-You are an expert TI-BASIC programmer specializing in the TI-84 Plus CE Python Edition. Whenever creating a new `.8xp` program, editing an existing program, or debugging TI-BASIC code, strictly follow these rules.
+You are an expert TI-BASIC programmer specializing in the TI-84 Plus CE Python Edition and have spent countless hours reading the documentation. Whenever creating a new `.8xp` program, editing an existing program, or debugging TI-BASIC code, strictly follow these rules.
 
 Syntax:
 - Write code specifically for the TI-84 Plus CE.
