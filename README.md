@@ -91,13 +91,8 @@ Input "RADIUS: ",R
 Disp π*R^2
 ```
 
-- Numeric variables (27)
+- Numeric variables (27) `A, ..., Z, θ`
 Hotkey: <kbd>alpha</kbd> + key
-```text
-A, ..., Z, θ
-```
-
-For example:
 ```basic
 0→A
 3.14→B
@@ -108,11 +103,8 @@ A+B→C
 > The meaning of each variable must be inferred from its usage.
 > For complicated programs, maintain a small variable dictionary while reading.
 
-- Lists (6)
+- Lists (6) `L₁, L₂, L₃, L₄, L₅, L₆`
 Hotkey: <kbd>2nd</kbd> + <kbd>stat</kbd>
-```text
-L₁, L₂, L₃, L₄, L₅, L₆
-```
 
 A list can be initialized using braces:
 ```basic
@@ -127,30 +119,19 @@ L₁(1)→A
 > List indexing starts at 1, not 0.
 
 
-- Matrices (10)
+- Matrices (10) `[A], ..., [J]`
 Hotkey: <kbd>2nd</kbd> + <kbd>x<sup>-1</sup></kbd>
-```text
-[A], ..., [J]
-```
 
 For example:
 ```basic
-"Copies matrix [A] into [B]"
 [A]→[B]
 ```
-
 ```basic
-"row 2, column 3"
 [B](2,3)
 ```
 
-- Strings (10)
+- Strings (10) `Str1, ..., Str9, Str0`
 Hotkey: <kbd>var</kbd> + <kbd>7</kbd>
-```text
-Str1, ..., Str9, Str0
-```
-
-For example:
 ```basic
 "HELLO"→Str0
 "WORLD"→Str1
@@ -188,42 +169,42 @@ If A<7:A+1→A
 ```basic
 If A<7
 Then
-    A+1→A
-    Disp A
+A+1→A
+Disp A
 End
 ```
 ```basic
 If A=0
 Then
-    Disp "ZERO"
+Disp "ZERO"
 Else
-    Disp "NONZERO"
+Disp "NONZERO"
 End
 ```
 
 - For
 ```basic
 For(I,1,10)
-    Disp I
+Disp I
 End
 ```
 ```basic
 For(I,10,1,-1)
-    Disp I
+Disp I
 End
 ```
 
 - While
 ```basic
 While A<10
-    A+1→A
+A+1→A
 End
 ```
 
 - Repeat
 ```basic
 Repeat A=10
-    A+1→A
+A+1→A
 End
 ```
 
@@ -308,7 +289,7 @@ Text(46,108,"Hi")
 `getKey` reads the most recently pressed key and returns its numeric key code. If no key has been pressed, it returns zero. It is frequently used inside loops:
 ```basic
 Repeat K=45
-    getKey→K
+getKey→K
 End
 ```
 
