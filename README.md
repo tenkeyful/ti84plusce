@@ -91,8 +91,7 @@ Input "RADIUS: ",R
 Disp π*R^2
 ```
 
-- Numeric variables (27) `A, ..., Z, θ`
-Hotkey: <kbd>alpha</kbd> + key
+- Numeric variables `A, ..., Z, θ` (27) <kbd>alpha</kbd> + key
 ```basic
 0→A
 3.14→B
@@ -103,15 +102,10 @@ A+B→C
 > The meaning of each variable must be inferred from its usage.
 > For complicated programs, maintain a small variable dictionary while reading.
 
-- Lists (6) `L₁, L₂, L₃, L₄, L₅, L₆`
-Hotkey: <kbd>2nd</kbd> + <kbd>stat</kbd>
-
-A list can be initialized using braces:
+- Lists `L₁, L₂, L₃, L₄, L₅, L₆` (6) <kbd>2nd</kbd> + <kbd>stat</kbd>
 ```basic
 {1,2,3,4}→L₁
 ```
-
-Access an element using parentheses:
 ```basic
 L₁(1)→A
 ```
@@ -119,8 +113,7 @@ L₁(1)→A
 > List indexing starts at 1, not 0.
 
 
-- Matrices (10) `[A], ..., [J]`
-Hotkey: <kbd>2nd</kbd> + <kbd>x<sup>-1</sup></kbd>
+- Matrices `[A], ..., [J]` (10) <kbd>2nd</kbd> + <kbd>x<sup>-1</sup></kbd>
 ```basic
 [A]→[B]
 ```
@@ -128,8 +121,7 @@ Hotkey: <kbd>2nd</kbd> + <kbd>x<sup>-1</sup></kbd>
 [B](2,3)
 ```
 
-- Strings (10) `Str1, ..., Str9, Str0`
-Hotkey: <kbd>var</kbd> + <kbd>7</kbd>
+- Strings `Str1, ..., Str9, Str0` (10) <kbd>var</kbd> + <kbd>7</kbd>
 ```basic
 "HELLO"→Str0
 "WORLD"→Str1
