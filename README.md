@@ -52,7 +52,7 @@ Creating and editing `.8xp` files:
 - If a token is reported invalid, ask for the exact line or token before changing anything. Do not guess or rewrite unrelated parts.
 ```
 
-- Assignment works backwards and uses an arrow. Read as evaluate the expression on the left and store its result in the variable on the right. For example:
+- Assignment works backwards and uses an arrow. Read as evaluate the expression on the left and store its result in the variable on the right.
 ```basic
 dim([A])→L₁
 L₁(1)→R
@@ -121,8 +121,6 @@ L₁(1)→A
 
 - Matrices (10) `[A], ..., [J]`
 Hotkey: <kbd>2nd</kbd> + <kbd>x<sup>-1</sup></kbd>
-
-For example:
 ```basic
 [A]→[B]
 ```
