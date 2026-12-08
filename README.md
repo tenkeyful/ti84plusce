@@ -244,10 +244,10 @@ Stop
 ```
 
 - Stop and Pause
-- `Stop` terminates the running program.
-- `Pause` suspends execution until the user resumes it.
-- `ClrHome` clears the home screen.
-- `ClrDraw` clears the graph's drawing layer.
+  - `Stop` terminates the running program.
+  - `Pause` suspends execution until the user resumes it.
+  - `ClrHome` clears the home screen.
+  - `ClrDraw` clears the graph's drawing layer.
 
 - Input
 ```basic
