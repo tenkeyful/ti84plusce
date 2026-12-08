@@ -150,11 +150,7 @@ RecallGDB 1
 Modifying these variables can change calculator behavior outside the currently running program.
 
 - If. There are two common forms.
-  - Single-command conditional: executes only when the condition is true
-```basic
-If A<7:A+1→A
-```
-
+  - Single-command conditional: executes only when the condition is true `If A<7:A+1→A`
   - Multi-command conditional:
 ```basic
 If A<7
