@@ -58,7 +58,7 @@ Text(46,108,"Degree"
 This is valid TI-BASIC notation.
 
 ### Identation
-It is optional in TI-BASIC and does not affect program structure or execution. However, **always write code without indentation**. Every line must start at the first column, with no leading spaces or tabs. Use TI-BASIC commands such as `If`, `Then`, and `End` to define code blocks, not whitespace. I recommend writing in SourceCoder 3, because it automatically adds indentation on your end for readability and removes it on export.
+Contrary to the documentation, it simply doesn't exist. If you have them in your code, it will affect the program, most likely returning an error. **Always write code without indentation.** Every line must start at the first column, with no leading spaces or tabs. Use TI-BASIC commands such as `If`, `Then`, and `End` to define code blocks, not whitespace. This language is a pain in the ass to read... I recommend writing in SourceCoder 3, because it automatically adds indentation on your end for readability and removes it on export.
 
 ### Comments?
 ```basic
@@ -67,7 +67,7 @@ Input "RADIUS: ",R
 Disp π*R^2
 ```
 
-TI-BASIC does NOT support conventional comments that are ignored during program execution, such as Python's `#` or C++'s `//`. Quoted string on a separate line can serve as a workaround, but it is evaluated during execution and stored in `Ans`. What a stupid ass language... fuck this shit
+TI-BASIC does NOT support conventional comments that are ignored during program execution, such as Python's `#` or C++'s `//`. Quoted string on a separate line can serve as a workaround, but it is evaluated during execution and stored in `Ans`. What a stupid ass language...
 
 ### Numeric variables (27)
 Hotkey: <kbd>alpha</kbd> + key
