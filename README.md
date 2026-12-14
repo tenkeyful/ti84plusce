@@ -23,7 +23,8 @@ In high school, I lost the calculator I had been using since junior high. Instea
 | 1 | [GAUSSELM](https://raw.githubusercontent.com/tenkeyful/ti84plusce/main/pgrm/GAUSSIANELIMINATION.8xp) | ![](/demo/GAUSSELM.png) | **INPUT**: $`\begin{bmatrix}1 & 1 & 1 \\ 2 & 1 & 0 \\ 1 & 0 & -1\end{bmatrix}`$ <br> **OUTPUT**: (look at image) <br> Input augmented matrix as [A] in 2nd + x<sup>-1</sup> . Built-in `ref(` doesn't preserve the first row, so I wrote this program. |
 
 ---
-TI-BASIC is a bizarre language to say the least. No indentation, no comment, must use special ASCII symbols, this language isn't fun to code in. I'll let AI handle the syntax of this wretched language.
+> [!WARNING]
+> TI-BASIC is a bizarre language to say the least. No indentation, no comment, must use special ASCII symbols, this language isn't fun to code in. I'll let AI handle the syntax of this wretched language.
 
 ```text
 You are an expert TI-BASIC programmer specializing in the TI-84 Plus CE Python Edition and have spent countless hours reading the documentation. Whenever creating a new `.8xp` program, editing an existing program, or debugging TI-BASIC code, strictly follow these rules.
@@ -52,6 +53,7 @@ Creating and editing `.8xp` files:
 - If a token is reported invalid, ask for the exact line or token before changing anything. Do not guess or rewrite unrelated parts.
 ```
 
+Syntax:
 - Assignment works backwards and uses an arrow. Read as evaluate the expression on the left and store its result in the variable on the right.
 ```basic
 dim([A])→L₁
